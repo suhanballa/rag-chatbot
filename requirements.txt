@@ -1,0 +1,44 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Core RAG stack
+# ──────────────────────────────────────────────────────────────────────────────
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-openai>=0.2.0
+langchain-huggingface>=0.1.0
+langgraph>=0.2.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Vector store
+# ──────────────────────────────────────────────────────────────────────────────
+faiss-cpu>=1.8.0          # Use faiss-gpu if GPU is available
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Document loaders
+# ──────────────────────────────────────────────────────────────────────────────
+pypdf>=4.0.0              # PDF support
+python-docx>=1.1.0        # DOCX support
+unstructured>=0.14.0      # DOCX via UnstructuredWordDocumentLoader
+pytesseract>=0.3.13       # OCR for scanned PDFs (requires Tesseract binary)
+pdf2image>=1.17.0         # Convert PDF pages to images for OCR
+pillow>=10.0.0            # Image processing (used by pdf2image + pytesseract)
+
+# ──────────────────────────────────────────────────────────────────────────────
+# API layer
+# ──────────────────────────────────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# UI
+# ──────────────────────────────────────────────────────────────────────────────
+streamlit>=1.36.0
+requests>=2.32.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Utilities
+# ──────────────────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+tiktoken>=0.7.0           # Token counting for OpenAI models
+sentence-transformers>=3.0.0  # Required for HuggingFace embeddings

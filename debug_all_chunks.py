@@ -1,0 +1,17 @@
+import sys, io
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+
+from langchain_community.vectorstores import FAISS
+from src.rag.retriever import get_embeddings
+from src.core import config
+
+embeddings = get_embeddings()
+vs = FAISS.load_local(str(config.VECTORSTORE_DIR), embeddings, allow_dangerous_deserialization=True)
+
+docs = list(vs.docstore._dict.values())
+print(f"Total chunks: {len(docs)}\n")
+for i, doc in enumerate(docs):
+    page = doc.metadata.get("page", "?")
+    print(f"=== Chunk {i} | Page {page} | {len(doc.page_content)} chars ===")
+    print(doc.page_content)
+    print()
